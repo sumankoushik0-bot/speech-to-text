@@ -32,7 +32,7 @@ async function startRecording() {
 
   ws.onopen = () => {
     const languages = $("language").value ? $("language").value.split(",") : [];
-    ws.send(JSON.stringify({ type: "start", languages, title: $("title").value.trim() || null }));
+    ws.send(JSON.stringify({ type: "start", languages, title: $("title").value.trim() || "Recording " + new Date().toLocaleString() }));
   };
 
   ws.onmessage = async (event) => {
