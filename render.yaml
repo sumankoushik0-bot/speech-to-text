@@ -1,0 +1,21 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: bolo-speech-to-text
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GEMINI_API_KEY
+        sync: false   # Render asks you to paste it during setup
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bolo-db
+          property: connectionString
+databases:
+  - name: bolo-db
+    plan: free

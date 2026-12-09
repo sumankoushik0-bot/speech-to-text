@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bolo · Real-time Speech to Text</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Bolo <span>real-time speech → text</span></h1>
+    <span id="provider" class="badge"></span>
+  </header>
+
+  <main>
+    <section class="card recorder">
+      <div class="controls">
+        <input id="title" placeholder="Title (optional)" maxlength="200" />
+        <select id="language" title="Language">
+          <option value="">Auto-detect</option>
+          <option value="hi-IN,en-IN" selected>Hindi + English (Hinglish)</option>
+          <option value="en-IN">English (India)</option>
+          <option value="hi-IN">Hindi</option>
+        </select>
+        <button id="recordBtn" class="primary">● Start speaking</button>
+      </div>
+      <div class="meter" title="Microphone level"><div id="level"></div></div>
+      <div id="status" class="status">Press start and speak — Hindi, English, or a mix.</div>
+      <div id="live" class="live" aria-live="polite"><span id="finalText"></span><span id="interimText" class="interim"></span></div>
+    </section>
+
+    <section class="card history">
+      <div class="history-head">
+        <h2>Transcription history</h2>
+        <div class="history-actions">
+          <input id="search" type="search" placeholder="Search…" />
+          <button id="newBtn">+ New</button>
+        </div>
+      </div>
+      <ul id="list"></ul>
+      <p id="empty" class="muted" hidden>No transcriptions yet. Record something above.</p>
+    </section>
+  </main>
+
+  <dialog id="editor">
+    <form method="dialog" id="editorForm">
+      <h3 id="editorTitle">Edit transcription</h3>
+      <input id="editTitle" maxlength="200" placeholder="Title" required />
+      <textarea id="editText" rows="8" placeholder="Transcribed text" required></textarea>
+      <menu>
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button value="save" class="primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
